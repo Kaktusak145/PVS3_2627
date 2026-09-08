@@ -86,8 +86,8 @@ public class ParseFile {
             }
             System.out.println(oneCountry);
 
-            de.finishExport();
-            di.finishImport();
         }
+        de.finishExport();
+        di.finishImport();
     }
 }
