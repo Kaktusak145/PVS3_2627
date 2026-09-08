@@ -1,5 +1,6 @@
 package Výuka.basics;
 
+import fileworks.DataExport;
 import fileworks.DataImport;
 
 import java.io.IOException;
@@ -22,7 +23,7 @@ public class ParseFile {
         // di.reinitializeRead();
 
         // while (di.hasNext())
-        System.out.println(di.readLine());
+        //System.out.println(di.readLine());
 
         // String name;
         // String continent;
@@ -54,9 +55,13 @@ public class ParseFile {
                 85.0);
         System.out.println(czechia);
 
+        DataExport de = new DataExport("output.txt");
+
         // Vypsat všechny řádky jako objekty (třídy Country)
         // 1. přečíst soubor
         // 1.1 přečíst radek
+        // 1.2 do souboru output vypsat pouze země Evropy
+
         while (di.hasNext()) {
             String line = di.readLine();
             // rozsekat řádek
@@ -74,8 +79,14 @@ public class ParseFile {
                     population,
                     avgAge
             );
+
+            if (oneCountry.continent.equals("Europe")){
+                de.writeLine(oneCountry.toString());
+
+            }
             System.out.println(oneCountry);
 
+            de.finishExport();
             di.finishImport();
         }
     }
