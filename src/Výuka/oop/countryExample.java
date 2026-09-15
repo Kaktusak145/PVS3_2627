@@ -1,7 +1,7 @@
 package výuka.oop;
 
 import fileworks.DataImport;
-import  výuka.Basics.Country;
+import  basics.Country;
 
 public class countryExample {
     public static void main(String[] args) {
